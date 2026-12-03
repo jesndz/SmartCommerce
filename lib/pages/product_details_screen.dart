@@ -90,7 +90,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
           // Product Image
           Container(
             width: double.infinity,
-            height: 300,
+            height: 270,
             decoration: BoxDecoration(
               color: Colors.grey.shade200,
               borderRadius: const BorderRadius.only(
@@ -105,7 +105,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
               ),
               child: Image.asset(
                 widget.product.imageUrl,
-                fit: BoxFit.cover,
+                fit: BoxFit.contain,
                 errorBuilder: (context, error, stackTrace) {
                   return Container(
                     color: Colors.grey.shade300,
@@ -323,7 +323,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
               ),
               child: Image.asset(
                 widget.product.imageUrl,
-                fit: BoxFit.cover,
+                fit: BoxFit.contain,
                 height: double.infinity,
                 errorBuilder: (context, error, stackTrace) {
                   return Container(

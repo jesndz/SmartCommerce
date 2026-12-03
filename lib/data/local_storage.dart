@@ -114,7 +114,7 @@ class LocalData {
           "Portable waterproof Bluetooth speaker with 360-degree sound and deep bass.",
       price: 1799.99,
       category: "Electronics",
-      imageUrl: "assets/images/product_9.jpg",
+      imageUrl: "assets/images/product_09.jpg",
       rating: 4.6,
       stockQuantity: 45,
     ),
