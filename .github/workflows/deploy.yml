@@ -1,3 +1,4 @@
+
 name: Build and deploy SmartCommerce to GitHub Pages
 
 on:
@@ -20,21 +21,23 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
           channel: stable
           cache: true
+
       - name: Install dependencies
-        working-directory: smartcommerce
         run: flutter pub get
+
       - name: Build web app for GitHub Pages
-        working-directory: smartcommerce
         run: flutter build web --release --base-href "/${{ github.event.repository.name }}/"
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: smartcommerce/build/web
+          path: build/web
 
   deploy:
     environment:
