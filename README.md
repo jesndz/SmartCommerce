@@ -95,3 +95,17 @@ Commit or upload changes to the `main` branch. GitHub Actions will rebuild and r
 - Expanded the sample catalog from 21 to 27 products, with six new bundled product photos.
 - Checkout now displays a SmartCommerce-branded thank-you confirmation with the logo, item count, and order total.
 - The confirmation's Continue Shopping button clears the completed cart and returns to the storefront.
+
+## SmartCommerce — refreshed concept design
+
+This revision introduces a bold editorial marketplace direction while preserving the Flutter/Dart application architecture and course requirements:
+
+- Dashboard product discovery remains powered by `GridView.builder`.
+- Dynamic Catalog remains powered by `ListView.builder` and the same `LocalData.products` list.
+- User Array authentication, Drawer navigation, `Navigator.push`, and `setState()` remain in place.
+- Cart data remains `Map<String, CartItem>` with stock-aware create/read/update/delete operations.
+- Responsive product grid breakpoints adapt to phone, tablet, and desktop widths.
+- Checkout now presents a branded SmartCommerce thank-you confirmation with the order item count and total. It is a demonstration checkout and does not process payments.
+- Product records and their bundled images are retained.
+
+The app continues to use local in-memory data. User registrations and cart data may reset after a browser refresh or app restart.

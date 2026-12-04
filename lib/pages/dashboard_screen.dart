@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import '../data/local_storage.dart';
 import '../models/product_model.dart';
 import '../widgets/cart_badge.dart';
@@ -10,491 +9,66 @@ import 'product_details_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
-
   @override
   State<DashboardScreen> createState() => _DashboardScreenState();
 }
 
 class _DashboardScreenState extends State<DashboardScreen> {
-  final _searchController = TextEditingController();
-  List<Product> _filteredProducts = [];
-  String _selectedCategory = 'All';
-  String _sortOption = 'Featured';
+  final _search = TextEditingController();
+  String _category = 'All';
+  String _sort = 'Featured';
+  static const _ink = Color(0xFF201A35);
+  static const _violet = Color(0xFF6546D7);
+  static const _lime = Color(0xFFD9F36A);
+  static const _categories = ['All', 'Electronics', 'Accessories', 'Home Office', 'Gaming'];
 
-  List<Product> _applySort(List<Product> products) {
-    final sorted = List<Product>.from(products);
-    switch (_sortOption) {
-      case 'Price: Low to high':
-        sorted.sort((a, b) => a.price.compareTo(b.price));
-        break;
-      case 'Price: High to low':
-        sorted.sort((a, b) => b.price.compareTo(a.price));
-        break;
-      case 'Top rated':
-        sorted.sort((a, b) => b.rating.compareTo(a.rating));
-        break;
-      case 'Name: A to Z':
-        sorted.sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
-        break;
+  List<Product> get _products {
+    var items = LocalData.searchProducts(_search.text.trim());
+    if (_category != 'All') items = items.where((p) => p.category == _category).toList();
+    items = List<Product>.from(items);
+    switch (_sort) {
+      case 'Price: Low to high': items.sort((a,b) => a.price.compareTo(b.price)); break;
+      case 'Price: High to low': items.sort((a,b) => b.price.compareTo(a.price)); break;
+      case 'Top rated': items.sort((a,b) => b.rating.compareTo(a.rating)); break;
+      case 'Name: A to Z': items.sort((a,b) => a.name.compareTo(b.name)); break;
     }
-    return sorted;
+    return items;
   }
 
-  static const _categories = [
-    'All',
-    'Electronics',
-    'Accessories',
-    'Home Office',
-    'Gaming',
-  ];
+  void _openProduct(Product p) => Navigator.push(context, MaterialPageRoute(builder: (_) => ProductDetailsScreen(product: p))).then((_) { if(mounted) setState((){}); });
+  void _openCart() => Navigator.push(context, MaterialPageRoute(builder: (_) => const CartScreen())).then((_) { if(mounted) setState((){}); });
+  void _quickAdd(Product p) {
+    final ok = LocalData.addToCart(p);
+    setState((){});
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(behavior: SnackBarBehavior.floating, content: Text(ok ? '${p.name} added to your bag' : 'Stock limit reached for ${p.name}'), action: SnackBarAction(label: 'VIEW BAG', onPressed: _openCart)));
+  }
+  @override
+  void dispose() { _search.dispose(); super.dispose(); }
 
   @override
-  void initState() {
-    super.initState();
-    _filteredProducts = _applySort(LocalData.products);
-  }
+  Widget build(BuildContext context) => Scaffold(
+    backgroundColor: const Color(0xFFF7F6F2),
+    drawer: const SideDrawer(),
+    appBar: AppBar(
+      backgroundColor: const Color(0xFFF7F6F2), foregroundColor: _ink, elevation: 0,
+      leading: Builder(builder: (ctx) => IconButton(icon: const Icon(Icons.menu_rounded), onPressed: () => Scaffold.of(ctx).openDrawer())),
+      title: Row(children: [Image.asset('assets/branding/smartcommerce_mark.png', height: 32, errorBuilder: (_,__,___)=>const Icon(Icons.shopping_bag_outlined)), const SizedBox(width: 9), const Text('smartcommerce', style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: -1.1, color: _ink))]),
+      actions: [CartBadge(itemCount: LocalData.getCartItemCount(), onTap: _openCart), const SizedBox(width: 12)],
+    ),
+    body: LayoutBuilder(builder: (context, c) {
+      final pad = c.maxWidth < 600 ? 16.0 : 32.0;
+      final cols = c.maxWidth < 520 ? 2 : c.maxWidth < 850 ? 3 : c.maxWidth < 1180 ? 4 : 5;
+      return Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 1440), child: CustomScrollView(slivers: [
+        SliverToBoxAdapter(child: Padding(padding: EdgeInsets.fromLTRB(pad, 12, pad, 22), child: _hero(c.maxWidth))),
+        SliverToBoxAdapter(child: Padding(padding: EdgeInsets.symmetric(horizontal: pad), child: Row(children: [const Expanded(child: Text('Find your next favorite', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: _ink, letterSpacing: -.7))), Text('${LocalData.products.length} curated finds', style: const TextStyle(color: Colors.black45, fontSize: 12))]))),
+        SliverToBoxAdapter(child: Padding(padding: EdgeInsets.fromLTRB(pad, 14, pad, 12), child: TextField(controller: _search, onChanged: (_) => setState((){}), decoration: InputDecoration(prefixIcon: const Icon(Icons.search_rounded), hintText: 'Search gadgets, accessories, workspace…', filled: true, fillColor: Colors.white, border: OutlineInputBorder(borderRadius: BorderRadius.circular(18), borderSide: BorderSide.none), suffixIcon: _search.text.isEmpty ? const Icon(Icons.tune_rounded) : IconButton(icon: const Icon(Icons.close), onPressed: () { _search.clear(); setState((){}); }))))),
+        SliverToBoxAdapter(child: SizedBox(height: 48, child: ListView.separated(padding: EdgeInsets.symmetric(horizontal: pad), scrollDirection: Axis.horizontal, itemCount: _categories.length, separatorBuilder: (_,__)=>const SizedBox(width: 8), itemBuilder: (_,i) { final s = _category == _categories[i]; return ChoiceChip(label: Text(_categories[i]), selected: s, onSelected: (_) => setState(()=>_category=_categories[i]), selectedColor: _ink, backgroundColor: Colors.white, side: BorderSide(color: s ? _ink : const Color(0xFFE9E6E0)), labelStyle: TextStyle(color: s ? Colors.white : _ink, fontWeight: FontWeight.w700)); }))),
+        SliverToBoxAdapter(child: Padding(padding: EdgeInsets.fromLTRB(pad, 22, pad, 12), child: Row(children: [const Expanded(child: Text('The good stuff', style: TextStyle(fontSize: 21, fontWeight: FontWeight.w900, color: _ink))), Container(padding: const EdgeInsets.symmetric(horizontal: 10), decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(12)), child: DropdownButtonHideUnderline(child: DropdownButton<String>(value: _sort, borderRadius: BorderRadius.circular(12), items: ['Featured','Price: Low to high','Price: High to low','Top rated','Name: A to Z'].map((s)=>DropdownMenuItem(value:s,child:Text(s,style:const TextStyle(fontSize:12)))).toList(), onChanged:(v)=>setState(()=>_sort=v!))))]))),
+        if (_products.isEmpty) SliverToBoxAdapter(child: Padding(padding: const EdgeInsets.all(50), child: Center(child: Column(children: [const Icon(Icons.search_off_rounded, size: 48, color: Colors.black26), const SizedBox(height: 12), const Text('No products found', style: TextStyle(fontWeight: FontWeight.bold)), TextButton(onPressed: () { _search.clear(); setState(()=>_category='All'); }, child: const Text('Clear filters'))]))))
+        else SliverPadding(padding: EdgeInsets.fromLTRB(pad, 0, pad, 36), sliver: SliverGrid(delegate: SliverChildBuilderDelegate((ctx,i) { final p = _products[i]; return ProductListItem(product:p, onTap:()=>_openProduct(p), onAddToCart:()=>_quickAdd(p), isGrid:true); }, childCount:_products.length), gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount:cols, crossAxisSpacing:14, mainAxisSpacing:14, childAspectRatio:c.maxWidth<520 ? .64 : .72)))
+      ])));
+    }),
+  );
 
-  void _filterProducts() {
-    final results = LocalData.searchProducts(_searchController.text.trim());
-    setState(() {
-      _filteredProducts = _applySort(_selectedCategory == 'All'
-          ? results
-          : results.where((p) => p.category == _selectedCategory).toList());
-    });
-  }
-
-  void _onCategorySelected(String category) {
-    setState(() {
-      _selectedCategory = category;
-      final results = LocalData.searchProducts(_searchController.text.trim());
-      _filteredProducts = _applySort(category == 'All'
-          ? results
-          : results.where((p) => p.category == category).toList());
-    });
-  }
-
-  void _navigateToProductDetails(Product product) {
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (_) => ProductDetailsScreen(product: product),
-      ),
-    ).then((_) {
-      if (mounted) setState(() {});
-    });
-  }
-
-  void _navigateToCart() {
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (_) => const CartScreen()),
-    ).then((_) {
-      if (mounted) setState(() {});
-    });
-  }
-
-  void _addToCart(Product product) {
-    final added = LocalData.addToCart(product);
-    setState(() {});
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(added
-            ? '${product.name} added to your cart'
-            : 'No more stock available for ${product.name}'),
-        behavior: SnackBarBehavior.floating,
-        action: SnackBarAction(
-          label: 'VIEW CART',
-          onPressed: _navigateToCart,
-        ),
-      ),
-    );
-  }
-
-  @override
-  void dispose() {
-    _searchController.dispose();
-    super.dispose();
-  }
-
-  int _columnsForWidth(double width) {
-    if (width < 390) return 2;
-    if (width < 650) return 2;
-    if (width < 920) return 3;
-    if (width < 1200) return 4;
-    return 5;
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color(0xFFF6F7FB),
-      appBar: AppBar(
-        leading: Padding(
-          padding: const EdgeInsets.all(7),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(9),
-            child: Image.asset(
-              'assets/branding/smartcommerce_mark.png',
-              fit: BoxFit.cover,
-            ),
-          ),
-        ),
-        title: const Text(
-          'SmartCommerce',
-          style: TextStyle(fontWeight: FontWeight.w800, letterSpacing: -.3),
-        ),
-        actions: [
-          CartBadge(
-            itemCount: LocalData.getCartItemCount(),
-            onTap: _navigateToCart,
-          ),
-          const SizedBox(width: 12),
-        ],
-      ),
-      drawer: const SideDrawer(),
-      body: LayoutBuilder(
-        builder: (context, constraints) {
-          final columns = _columnsForWidth(constraints.maxWidth);
-          final horizontalPadding = constraints.maxWidth < 600 ? 16.0 : 28.0;
-
-          return Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 1480),
-              child: Column(
-                children: [
-                  Padding(
-                    padding: EdgeInsets.fromLTRB(
-                      horizontalPadding,
-                      20,
-                      horizontalPadding,
-                      0,
-                    ),
-                    child: _buildWelcomeBanner(),
-                  ),
-                  Padding(
-                    padding: EdgeInsets.fromLTRB(
-                      horizontalPadding,
-                      18,
-                      horizontalPadding,
-                      12,
-                    ),
-                    child: TextField(
-                      controller: _searchController,
-                      onChanged: (_) => _filterProducts(),
-                      textInputAction: TextInputAction.search,
-                      decoration: InputDecoration(
-                        hintText: 'Search products, categories...',
-                        prefixIcon: const Icon(Icons.search_rounded),
-                        suffixIcon: _searchController.text.isNotEmpty
-                            ? IconButton(
-                                tooltip: 'Clear search',
-                                icon: const Icon(Icons.close_rounded),
-                                onPressed: () {
-                                  _searchController.clear();
-                                  _filterProducts();
-                                },
-                              )
-                            : null,
-                        filled: true,
-                        fillColor: Colors.white,
-                        contentPadding: const EdgeInsets.symmetric(
-                          vertical: 15,
-                          horizontal: 16,
-                        ),
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(15),
-                          borderSide: BorderSide.none,
-                        ),
-                        enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(15),
-                          borderSide: const BorderSide(
-                            color: Color(0xFFE7E9F1),
-                          ),
-                        ),
-                        focusedBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(15),
-                          borderSide: const BorderSide(
-                            color: Color(0xFF5555C9),
-                            width: 1.5,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                  SizedBox(
-                    height: 46,
-                    child: ListView.separated(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: horizontalPadding,
-                      ),
-                      scrollDirection: Axis.horizontal,
-                      itemCount: _categories.length,
-                      separatorBuilder: (_, __) => const SizedBox(width: 9),
-                      itemBuilder: (context, index) {
-                        final category = _categories[index];
-                        final selected = category == _selectedCategory;
-                        return ChoiceChip(
-                          label: Text(category),
-                          selected: selected,
-                          onSelected: (_) => _onCategorySelected(category),
-                          showCheckmark: false,
-                          backgroundColor: Colors.white,
-                          selectedColor: const Color(0xFF292A78),
-                          side: BorderSide(
-                            color: selected
-                                ? const Color(0xFF292A78)
-                                : const Color(0xFFE4E6EF),
-                          ),
-                          labelStyle: TextStyle(
-                            color: selected
-                                ? Colors.white
-                                : const Color(0xFF555B6E),
-                            fontWeight: FontWeight.w600,
-                            fontSize: 12,
-                          ),
-                          padding: const EdgeInsets.symmetric(horizontal: 9),
-                        );
-                      },
-                    ),
-                  ),
-                  Padding(
-                    padding: EdgeInsets.fromLTRB(
-                      horizontalPadding,
-                      18,
-                      horizontalPadding,
-                      12,
-                    ),
-                    child: Row(
-                      children: [
-                        const Expanded(
-                          child: Text(
-                            'Explore products',
-                            style: TextStyle(
-                              fontSize: 19,
-                              fontWeight: FontWeight.w800,
-                              color: Color(0xFF20243A),
-                              letterSpacing: -.4,
-                            ),
-                          ),
-                        ),
-                        Text(
-                          '${_filteredProducts.length} items',
-                          style: const TextStyle(
-                            color: Color(0xFF777D90),
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        PopupMenuButton<String>(
-                          tooltip: 'Sort products',
-                          initialValue: _sortOption,
-                          onSelected: (value) {
-                            setState(() {
-                              _sortOption = value;
-                              final results = LocalData.searchProducts(_searchController.text.trim());
-                              final categoryResults = _selectedCategory == 'All'
-                                  ? results
-                                  : results.where((p) => p.category == _selectedCategory).toList();
-                              _filteredProducts = _applySort(categoryResults);
-                            });
-                          },
-                          itemBuilder: (context) => [
-                            for (final option in ['Featured', 'Price: Low to high', 'Price: High to low', 'Top rated', 'Name: A to Z'])
-                              PopupMenuItem<String>(value: option, child: Text(option)),
-                          ],
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(10),
-                              border: Border.all(color: const Color(0xFFE4E6EF)),
-                            ),
-                            child: const Row(
-                              children: [
-                                Icon(Icons.sort_rounded, size: 16, color: Color(0xFF555B6E)),
-                                SizedBox(width: 4),
-                                Text('Sort', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Color(0xFF555B6E))),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Expanded(
-                    child: _filteredProducts.isEmpty
-                        ? _buildEmptyState()
-                        : GridView.builder(
-                            padding: EdgeInsets.fromLTRB(
-                              horizontalPadding,
-                              2,
-                              horizontalPadding,
-                              24,
-                            ),
-                            itemCount: _filteredProducts.length,
-                            gridDelegate:
-                                SliverGridDelegateWithFixedCrossAxisCount(
-                              crossAxisCount: columns,
-                              crossAxisSpacing: 14,
-                              mainAxisSpacing: 14,
-                              childAspectRatio: _cardAspectRatio(columns),
-                            ),
-                            itemBuilder: (context, index) {
-                              final product = _filteredProducts[index];
-                              return ProductListItem(
-                                product: product,
-                                onTap: () => _navigateToProductDetails(product),
-                                onAddToCart: () => _addToCart(product),
-                                isGrid: true,
-                              );
-                            },
-                          ),
-                  ),
-                ],
-              ),
-            ),
-          );
-        },
-      ),
-      floatingActionButton: LocalData.getCartItemCount() > 0
-          ? FloatingActionButton.extended(
-              onPressed: _navigateToCart,
-              backgroundColor: const Color(0xFF292A78),
-              foregroundColor: Colors.white,
-              icon: const Icon(Icons.shopping_bag_outlined),
-              label: Text(
-                '₱${LocalData.getCartTotal().toStringAsFixed(2)}',
-                style: const TextStyle(fontWeight: FontWeight.w700),
-              ),
-            )
-          : null,
-    );
-  }
-
-  double _cardAspectRatio(int columns) {
-    if (columns == 2) return 0.88;
-    if (columns == 3) return 0.90;
-    if (columns == 4) return 0.92;
-    return 0.94;
-  }
-
-  Widget _buildWelcomeBanner() {
-    final firstName = (LocalData.currentUser?.fullName ?? 'Guest')
-        .trim()
-        .split(' ')
-        .first;
-
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(22),
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Color(0xFF25266F), Color(0xFF5147B8), Color(0xFF7863D6)],
-        ),
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: [
-          BoxShadow(
-            color: const Color(0xFF38358F).withAlpha(35),
-            blurRadius: 18,
-            offset: const Offset(0, 8),
-          ),
-        ],
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text(
-                  'YOUR EVERYDAY MARKETPLACE',
-                  style: TextStyle(
-                    color: Color(0xFFD8D5FF),
-                    fontSize: 10,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 1.2,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  'Hello, $firstName!',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 23,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: -.5,
-                  ),
-                ),
-                const SizedBox(height: 5),
-                const Text(
-                  'Find something you will love today.',
-                  style: TextStyle(color: Colors.white70, fontSize: 13),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(width: 12),
-          Container(
-            width: 54,
-            height: 54,
-            decoration: BoxDecoration(
-              color: Colors.white.withAlpha(28),
-              borderRadius: BorderRadius.circular(17),
-              border: Border.all(color: Colors.white.withAlpha(35)),
-            ),
-            child: const Icon(
-              Icons.shopping_bag_outlined,
-              color: Colors.white,
-              size: 29,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildEmptyState() {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(28),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Container(
-              padding: const EdgeInsets.all(22),
-              decoration: const BoxDecoration(
-                color: Color(0xFFECEBFA),
-                shape: BoxShape.circle,
-              ),
-              child: const Icon(
-                Icons.search_off_rounded,
-                size: 38,
-                color: Color(0xFF5147B8),
-              ),
-            ),
-            const SizedBox(height: 16),
-            const Text(
-              'No products found',
-              style: TextStyle(
-                fontSize: 17,
-                fontWeight: FontWeight.w700,
-                color: Color(0xFF252942),
-              ),
-            ),
-            const SizedBox(height: 6),
-            const Text(
-              'Try another search term or category.',
-              textAlign: TextAlign.center,
-              style: TextStyle(color: Color(0xFF777D90)),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
+  Widget _hero(double width) => Container(padding: EdgeInsets.all(width < 600 ? 22 : 34), decoration: BoxDecoration(gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors:[Color(0xFF28203F),Color(0xFF5037A2),Color(0xFF765BE5)]), borderRadius: BorderRadius.circular(28)), child: Stack(children: [Positioned(right:-8, bottom:-35, child: Icon(Icons.shopping_bag_rounded, size: width<600?145:210, color:Colors.white.withAlpha(18))), Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Container(padding: const EdgeInsets.symmetric(horizontal:11,vertical:6), decoration: BoxDecoration(color:_lime,borderRadius:BorderRadius.circular(30)), child: const Text('YOUR EVERYDAY UPGRADE',style:TextStyle(color:_ink,fontSize:10,fontWeight:FontWeight.w900,letterSpacing:1))), const SizedBox(height:18), Text('A little more\nawesome, daily.', style: TextStyle(color:Colors.white,fontSize:width<600?31:43,height:1.03,fontWeight:FontWeight.w900,letterSpacing:-1.5)), const SizedBox(height:12), const Text('Discover smart finds for work, play, and everything in between.',style:TextStyle(color:Color(0xFFDCD5F7),fontSize:13)), const SizedBox(height:20), FilledButton.icon(style:FilledButton.styleFrom(backgroundColor:_lime,foregroundColor:_ink,padding:const EdgeInsets.symmetric(horizontal:17,vertical:14)), onPressed:()=>setState(()=>_category='All'), icon:const Icon(Icons.explore_outlined,size:18), label:const Text('Explore collection',style:TextStyle(fontWeight:FontWeight.w900)))]) ]));
 }

@@ -1,56 +1,14 @@
-import 'package:flutter_test/flutter_test.dart';
-import 'package:smartcommerce_finals/data/local_storage.dart';
-import 'package:smartcommerce_finals/models/user_model.dart';
+import 'package:flutter/material.dart';
+import '../data/local_storage.dart';
 
-void main() {
-  setUp(() {
-    LocalData.clearCart();
-    LocalData.logoutUser();
-  });
-
-  test('catalog contains 27 products with unique IDs', () {
-    expect(LocalData.products.length, 27);
-    expect(LocalData.products.map((product) => product.id).toSet().length, 27);
-  });
-
-  test('cart create, read, update, and delete respect product stock', () {
-    final product = LocalData.products.first;
-
-    expect(LocalData.addToCart(product, quantity: 2), isTrue);
-    expect(LocalData.cart[product.id]?.quantity, 2);
-    expect(LocalData.getCartItemCount(), 2);
-    expect(LocalData.getCartTotal(), product.price * 2);
-
-    expect(LocalData.addToCart(
-      product,
-      quantity: product.stockQuantity,
-    ), isFalse);
-
-    LocalData.updateQuantity(product.id, 3);
-    expect(LocalData.cart[product.id]?.quantity, 3);
-
-    LocalData.removeFromCart(product.id);
-    expect(LocalData.cart.containsKey(product.id), isFalse);
-  });
-
-  test('cart quantity zero removes the entry', () {
-    final product = LocalData.products.first;
-    expect(LocalData.addToCart(product), isTrue);
-    LocalData.updateQuantity(product.id, 0);
-    expect(LocalData.cart.containsKey(product.id), isFalse);
-  });
-
-  test('registration rejects an email already in the user list', () {
-    final existingEmail = LocalData.registeredUsers.first.email;
-    final result = LocalData.registerUser(User(
-      fullName: 'Duplicate User',
-      email: existingEmail,
-      password: 'example123',
-    ));
-    expect(result, isFalse);
-  });
-
-  test('login returns null for incorrect credentials', () {
-    expect(LocalData.loginUser('unknown@example.com', 'wrong'), isNull);
-  });
+class CartScreen extends StatefulWidget { const CartScreen({super.key}); @override State<CartScreen> createState()=>_CartScreenState(); }
+class _CartScreenState extends State<CartScreen> {
+  static const ink=Color(0xFF201A35); static const violet=Color(0xFF6546D7); static const lime=Color(0xFFD9F36A);
+  String money(double n)=>'₱${n.toStringAsFixed(2)}';
+  @override Widget build(BuildContext context){final items=LocalData.cart.values.toList(); final total=LocalData.getCartTotal(); return Scaffold(backgroundColor:const Color(0xFFF7F6F2),appBar:AppBar(title:const Text('Your shopping bag'),backgroundColor:const Color(0xFFF7F6F2),foregroundColor:ink,elevation:0),body:items.isEmpty?_empty():LayoutBuilder(builder:(context,c){final wide=c.maxWidth>760; final list=ListView.separated(padding:const EdgeInsets.all(18),itemCount:items.length,separatorBuilder:(_,__)=>const SizedBox(height:12),itemBuilder:(context,i){final item=items[i];return Container(padding:const EdgeInsets.all(12),decoration:BoxDecoration(color:Colors.white,borderRadius:BorderRadius.circular(18),border:Border.all(color:const Color(0xFFECE9E3))),child:Row(children:[Container(width:92,height:92,padding:const EdgeInsets.all(8),decoration:BoxDecoration(color:const Color(0xFFF1F0EC),borderRadius:BorderRadius.circular(14)),child:Image.asset(item.product.imageUrl,fit:BoxFit.contain)),const SizedBox(width:13),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(item.product.name,style:const TextStyle(fontWeight:FontWeight.w800,color:ink)),Text(money(item.product.price),style:const TextStyle(color:violet,fontWeight:FontWeight.w800)),const SizedBox(height:8),Row(children:[_qtyButton(Icons.remove,()=>_change(item.product.id,item.quantity-1)),Padding(padding:const EdgeInsets.symmetric(horizontal:12),child:Text('${item.quantity}',style:const TextStyle(fontWeight:FontWeight.w900))),_qtyButton(Icons.add,()=>_change(item.product.id,item.quantity+1)),const Spacer(),IconButton(onPressed:()=>setState(()=>LocalData.removeFromCart(item.product.id)),icon:const Icon(Icons.delete_outline,color:Colors.redAccent))])])),]));}); final summary=Container(padding:const EdgeInsets.all(20),decoration:BoxDecoration(color:Colors.white,borderRadius:BorderRadius.circular(22),border:Border.all(color:const Color(0xFFECE9E3))),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[const Text('ORDER SUMMARY',style:TextStyle(fontSize:11,fontWeight:FontWeight.w900,letterSpacing:1.2,color:ink)),const SizedBox(height:18),_line('Items (${LocalData.getCartItemCount()})',money(total)),const SizedBox(height:10),_line('Delivery','Calculated at checkout'),const Divider(height:25),_line('Total',money(total),bold:true),const SizedBox(height:18),SizedBox(width:double.infinity,child:FilledButton.icon(style:FilledButton.styleFrom(backgroundColor:ink,foregroundColor:lime,padding:const EdgeInsets.symmetric(vertical:16)),onPressed:_checkout,icon:const Icon(Icons.lock_outline),label:const Text('Complete checkout',style:TextStyle(fontWeight:FontWeight.w900)))),const SizedBox(height:8),const Text('Demo checkout • No real payment is collected',textAlign:TextAlign.center,style:TextStyle(fontSize:10,color:Colors.black45))])); if(wide)return Row(crossAxisAlignment:CrossAxisAlignment.start,children:[Expanded(child:list),SizedBox(width:340,child:Padding(padding:const EdgeInsets.fromLTRB(0,18,18,18),child:summary))]);return Column(children:[Expanded(child:list),Padding(padding:const EdgeInsets.all(16),child:summary)]);}));}
+  Widget _qtyButton(IconData icon,VoidCallback tap)=>InkWell(onTap:tap,borderRadius:BorderRadius.circular(8),child:Container(width:29,height:29,decoration:BoxDecoration(color:const Color(0xFFF0EEF8),borderRadius:BorderRadius.circular(8)),child:Icon(icon,size:16,color:ink)));
+  void _change(String id,int q){setState(()=>LocalData.updateQuantity(id,q));}
+  Widget _line(String label,String value,{bool bold=false})=>Row(children:[Expanded(child:Text(label,style:TextStyle(color:bold?ink:Colors.black54,fontWeight:bold?FontWeight.w900:FontWeight.w500))),Text(value,style:TextStyle(color:ink,fontWeight:bold?FontWeight.w900:FontWeight.w600))]);
+  Widget _empty()=>Center(child:Column(mainAxisSize:MainAxisSize.min,children:[Container(width:100,height:100,decoration:const BoxDecoration(color:Color(0xFFECE8FA),shape:BoxShape.circle),child:const Icon(Icons.shopping_bag_outlined,size:45,color:violet)),const SizedBox(height:20),const Text('Your bag is taking a break',style:TextStyle(fontSize:20,fontWeight:FontWeight.w900,color:ink)),const SizedBox(height:7),const Text('Add something you love and it will show up here.',style:TextStyle(color:Colors.black54)),const SizedBox(height:18),FilledButton(onPressed:()=>Navigator.pop(context),style:FilledButton.styleFrom(backgroundColor:ink,foregroundColor:lime),child:const Text('Explore products'))]));
+  Future<void> _checkout() async {if(LocalData.cart.isEmpty)return; final total=LocalData.getCartTotal(); final count=LocalData.getCartItemCount(); await showDialog<void>(context:context,barrierDismissible:false,builder:(dialogContext)=>Dialog(backgroundColor:Colors.white,shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(28)),child:Padding(padding:const EdgeInsets.fromLTRB(26,30,26,24),child:Column(mainAxisSize:MainAxisSize.min,children:[Container(width:88,height:88,padding:const EdgeInsets.all(13),decoration:const BoxDecoration(color:ink,shape:BoxShape.circle),child:Image.asset('assets/branding/smartcommerce_mark.png',fit:BoxFit.contain,errorBuilder:(_,__,___)=>const Icon(Icons.shopping_bag,color:lime,size:48))),const SizedBox(height:20),const Icon(Icons.check_circle_rounded,color:Color(0xFF3BA879),size:35),const SizedBox(height:10),const Text('Thank you for ordering!',textAlign:TextAlign.center,style:TextStyle(fontSize:23,fontWeight:FontWeight.w900,color:ink)),const SizedBox(height:9),const Text('Thank you for choosing SmartCommerce. We appreciate your purchase and hope you enjoy your new finds!',textAlign:TextAlign.center,style:TextStyle(height:1.5,color:Colors.black54)),const SizedBox(height:18),Container(width:double.infinity,padding:const EdgeInsets.all(14),decoration:BoxDecoration(color:const Color(0xFFF5F3FC),borderRadius:BorderRadius.circular(14)),child:Column(children:[Text('$count item(s) ordered',style:const TextStyle(color:ink,fontWeight:FontWeight.w700)),const SizedBox(height:4),Text(money(total),style:const TextStyle(color:violet,fontWeight:FontWeight.w900,fontSize:20))])),const SizedBox(height:20),SizedBox(width:double.infinity,child:FilledButton(style:FilledButton.styleFrom(backgroundColor:ink,foregroundColor:lime,padding:const EdgeInsets.symmetric(vertical:15)),onPressed:()=>Navigator.pop(dialogContext),child:const Text('Continue shopping',style:TextStyle(fontWeight:FontWeight.w900))))])))); if(!mounted)return; LocalData.clearCart(); setState((){}); Navigator.pop(context); }
 }

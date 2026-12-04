@@ -10,8 +10,8 @@ void main() {
 class SmartCommerceApp extends StatelessWidget {
   const SmartCommerceApp({super.key});
 
-  static const _primary = Color(0xFF292A78);
-  static const _secondary = Color(0xFF6558C8);
+  static const _primary = Color(0xFF201A35);
+  static const _secondary = Color(0xFF6546D7);
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +28,7 @@ class SmartCommerceApp extends StatelessWidget {
       theme: ThemeData(
         useMaterial3: true,
         colorScheme: colorScheme,
-        scaffoldBackgroundColor: const Color(0xFFF6F7FB),
+        scaffoldBackgroundColor: const Color(0xFFF7F6F2),
         appBarTheme: const AppBarTheme(
           centerTitle: false,
           elevation: 0,

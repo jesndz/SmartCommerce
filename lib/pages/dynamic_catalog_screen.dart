@@ -49,7 +49,8 @@ class _DynamicCatalogScreenState extends State<DynamicCatalogScreen> {
   Widget build(BuildContext context) {
     final products = _visibleProducts;
     return Scaffold(
-      appBar: AppBar(title: const Text('Dynamic Product Catalog')),
+      backgroundColor: const Color(0xFFF7F6F2),
+      appBar: AppBar(title: const Text('The full collection')),
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 1050),

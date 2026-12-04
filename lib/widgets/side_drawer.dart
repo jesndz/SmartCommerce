@@ -22,8 +22,8 @@ class SideDrawer extends StatelessWidget {
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 colors: [
-                  Colors.blue.shade700,
-                  Colors.blue.shade500,
+                  const Color(0xFF201A35),
+                  const Color(0xFF6546D7),
                 ],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
@@ -52,7 +52,7 @@ class SideDrawer extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
-                    color: Colors.blue.shade700,
+                    color: const Color(0xFF6546D7),
                   ),
                 ),
               ),
@@ -201,12 +201,12 @@ class SideDrawer extends StatelessWidget {
       leading: Container(
         padding: const EdgeInsets.all(8),
         decoration: BoxDecoration(
-          color: Colors.blue.shade50,
+          color: const Color(0xFFF0EDFA),
           borderRadius: BorderRadius.circular(8),
         ),
         child: Icon(
           icon,
-          color: Colors.blue.shade700,
+          color: const Color(0xFF6546D7),
         ),
       ),
       title: Text(
