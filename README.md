@@ -89,3 +89,9 @@ Commit or upload changes to the `main` branch. GitHub Actions will rebuild and r
 - Product sorting by featured order, price, rating, and name.
 - More compact product cards with stock availability indicators.
 - Quick-add is disabled when an item is out of stock.
+
+
+## Storefront additions (2.2)
+- Expanded the sample catalog from 21 to 27 products, with six new bundled product photos.
+- Checkout now displays a SmartCommerce-branded thank-you confirmation with the logo, item count, and order total.
+- The confirmation's Continue Shopping button clears the completed cart and returns to the storefront.

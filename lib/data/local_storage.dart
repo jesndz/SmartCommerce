@@ -250,6 +250,72 @@ class LocalData {
       rating: 4.2,
       stockQuantity: 65,
     ),
+    Product(
+      id: "22",
+      name: "RGB Gaming Headset",
+      description:
+          "Over-ear gaming headset with soft cushions, a clear microphone, and colorful RGB lighting.",
+      price: 1899.99,
+      category: "Gaming",
+      imageUrl: "assets/images/product_22_gaming_headset.jpg",
+      rating: 4.7,
+      stockQuantity: 42,
+    ),
+    Product(
+      id: "23",
+      name: "Wireless Gaming Controller",
+      description:
+          "Comfortable wireless controller with responsive buttons and dual analog sticks.",
+      price: 1599.99,
+      category: "Gaming",
+      imageUrl: "assets/images/product_23_wireless_controller.jpg",
+      rating: 4.6,
+      stockQuantity: 38,
+    ),
+    Product(
+      id: "24",
+      name: "Portable SSD 1TB",
+      description:
+          "Compact high-speed 1TB solid-state drive for backing up photos, videos, and files.",
+      price: 4299.99,
+      category: "Electronics",
+      imageUrl: "assets/images/product_24_portable_ssd.jpg",
+      rating: 4.8,
+      stockQuantity: 24,
+    ),
+    Product(
+      id: "25",
+      name: "Ergonomic Office Chair",
+      description:
+          "Breathable mesh office chair with adjustable height, armrests, and lumbar support.",
+      price: 5499.99,
+      category: "Home Office",
+      imageUrl: "assets/images/product_25_ergonomic_chair.jpg",
+      rating: 4.5,
+      stockQuantity: 16,
+    ),
+    Product(
+      id: "26",
+      name: "LED Ring Light Kit",
+      description:
+          "Dimmable LED ring light with a phone holder and adjustable desktop tripod.",
+      price: 999.99,
+      category: "Accessories",
+      imageUrl: "assets/images/product_26_ring_light.jpg",
+      rating: 4.4,
+      stockQuantity: 52,
+    ),
+    Product(
+      id: "27",
+      name: "Wireless Keyboard and Mouse",
+      description:
+          "Slim wireless keyboard and mouse combo for a clean and comfortable workspace.",
+      price: 1399.99,
+      category: "Home Office",
+      imageUrl: "assets/images/product_27_wireless_keyboard.jpg",
+      rating: 4.6,
+      stockQuantity: 33,
+    ),
   ];
 
   // Cart storage using Map<String, CartItem> - key is productId
