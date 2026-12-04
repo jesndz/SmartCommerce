@@ -58,7 +58,7 @@ class _SplashScreenState extends State<SplashScreen>
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [Color(0xFF17182E), Color(0xFF303A9A), Color(0xFF4655E8)],
+            colors: [Color(0xFF17182E), Color(0xFF5420A8), Color(0xFF7628D7)],
           ),
         ),
         child: SafeArea(
@@ -89,7 +89,7 @@ class _SplashScreenState extends State<SplashScreen>
                           minHeight: 3,
                           backgroundColor: Color(0x55FFFFFF),
                           valueColor: AlwaysStoppedAnimation<Color>(
-                            Color(0xFFFF806B),
+                            Color(0xFF91D52B),
                           ),
                         ),
                       ),

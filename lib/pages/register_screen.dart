@@ -18,8 +18,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
   bool _showConfirm = false;
   bool _loading = false;
   static const _ink = Color(0xFF17182E);
-  static const _blue = Color(0xFF4655E8);
-  static const _coral = Color(0xFFFF806B);
+  static const _blue = Color(0xFF7628D7);
+  static const _coral = Color(0xFF91D52B);
 
   Future<void> _register() async {
     if (!_formKey.currentState!.validate()) return;
@@ -49,8 +49,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(backgroundColor: _ink, appBar: AppBar(backgroundColor: _ink, foregroundColor: Colors.white, elevation: 0, title: const Text('CREATE ACCOUNT', style: TextStyle(fontSize: 12, letterSpacing: 1.4, fontWeight: FontWeight.w900))), body: SafeArea(child: Center(child: SingleChildScrollView(padding: const EdgeInsets.all(20), child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 570), child: Container(padding: const EdgeInsets.all(27), decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(28)), child: Form(key: _formKey, child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-    Container(width: 48, height: 48, decoration: BoxDecoration(color: _blue, borderRadius: BorderRadius.circular(15)), child: const Icon(Icons.person_add_alt_1_rounded, color: Colors.white)),
-    const SizedBox(height: 20), const Text('Make room for better finds.', style: TextStyle(fontSize: 25, color: _ink, fontWeight: FontWeight.w900, letterSpacing: -.8)),
+    Center(child: Image.asset('assets/branding/smartcommerce_logo.png', width: 190, height: 120, fit: BoxFit.contain)),
+    const SizedBox(height: 12), const Text('Make room for better finds.', style: TextStyle(fontSize: 25, color: _ink, fontWeight: FontWeight.w900, letterSpacing: -.8)),
     const SizedBox(height: 7), const Text('Create your account and join the marketplace.', style: TextStyle(fontSize: 11, color: Color(0xFF85869A))),
     const SizedBox(height: 24),
     _field(_name, 'Full name', Icons.person_outline_rounded, capitalization: TextCapitalization.words, validator: (v) => v == null || v.trim().length < 3 ? 'Enter your full name' : null),

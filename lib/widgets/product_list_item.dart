@@ -20,8 +20,8 @@ class ProductListItem extends StatelessWidget {
   });
 
   static const _ink = Color(0xFF17182E);
-  static const _blue = Color(0xFF4655E8);
-  static const _coral = Color(0xFFFF806B);
+  static const _blue = Color(0xFF7628D7);
+  static const _coral = Color(0xFF91D52B);
 
   @override
   Widget build(BuildContext context) => Material(

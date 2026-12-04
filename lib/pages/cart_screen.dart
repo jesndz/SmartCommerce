@@ -9,8 +9,8 @@ class CartScreen extends StatefulWidget {
 
 class _CartScreenState extends State<CartScreen> {
   static const _ink = Color(0xFF17182E);
-  static const _blue = Color(0xFF4655E8);
-  static const _coral = Color(0xFFFF806B);
+  static const _blue = Color(0xFF7628D7);
+  static const _coral = Color(0xFF91D52B);
   String _money(double value) => '₱${value.toStringAsFixed(2)}';
 
   @override
@@ -52,7 +52,7 @@ class _CartScreenState extends State<CartScreen> {
   }
 
   Widget _summary(double total) => Container(padding: const EdgeInsets.all(21), decoration: BoxDecoration(color: _ink, borderRadius: BorderRadius.circular(23)), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-    const Text('ORDER OVERVIEW', style: TextStyle(fontSize: 10, fontWeight: FontWeight.w900, letterSpacing: 1.6, color: Color(0xFFBFC4FF))),
+    const Text('ORDER OVERVIEW', style: TextStyle(fontSize: 10, fontWeight: FontWeight.w900, letterSpacing: 1.6, color: Color(0xFFD9BDF3))),
     const SizedBox(height: 18),
     _line('Items (${LocalData.getCartItemCount()})', _money(total)),
     const SizedBox(height: 12), _line('Delivery', 'Not charged in demo'),
@@ -63,13 +63,13 @@ class _CartScreenState extends State<CartScreen> {
     const SizedBox(height: 10), const Text('Demo checkout · No real payment is collected', textAlign: TextAlign.center, style: TextStyle(fontSize: 9, color: Color(0xFFBFC0D0))),
   ]));
 
-  Widget _line(String label, String value, {bool bold = false}) => Row(children: [Expanded(child: Text(label, style: TextStyle(color: bold ? Colors.white : const Color(0xFFBFC0D0), fontWeight: bold ? FontWeight.w900 : FontWeight.w500, fontSize: bold ? 13 : 11))), Text(value, style: TextStyle(color: bold ? const Color(0xFFFFA18F) : Colors.white, fontWeight: FontWeight.w900, fontSize: bold ? 16 : 11))]);
+  Widget _line(String label, String value, {bool bold = false}) => Row(children: [Expanded(child: Text(label, style: TextStyle(color: bold ? Colors.white : const Color(0xFFBFC0D0), fontWeight: bold ? FontWeight.w900 : FontWeight.w500, fontSize: bold ? 13 : 11))), Text(value, style: TextStyle(color: bold ? const Color(0xFFB5E86A) : Colors.white, fontWeight: FontWeight.w900, fontSize: bold ? 16 : 11))]);
 
-  Widget _qtyButton(IconData icon, VoidCallback? tap) => Material(color: const Color(0xFFE9EAFE), borderRadius: BorderRadius.circular(9), child: InkWell(onTap: tap, borderRadius: BorderRadius.circular(9), child: SizedBox(width: 29, height: 29, child: Icon(icon, size: 15, color: tap == null ? Colors.black26 : _blue))));
+  Widget _qtyButton(IconData icon, VoidCallback? tap) => Material(color: const Color(0xFFF0E6FB), borderRadius: BorderRadius.circular(9), child: InkWell(onTap: tap, borderRadius: BorderRadius.circular(9), child: SizedBox(width: 29, height: 29, child: Icon(icon, size: 15, color: tap == null ? Colors.black26 : _blue))));
   void _change(String id, int quantity) => setState(() => LocalData.updateQuantity(id, quantity));
 
   Widget _empty() => Center(child: Padding(padding: const EdgeInsets.all(25), child: Column(mainAxisSize: MainAxisSize.min, children: [
-    Container(width: 112, height: 112, decoration: const BoxDecoration(color: Color(0xFFE9EAFE), shape: BoxShape.circle), child: const Icon(Icons.shopping_bag_outlined, size: 48, color: _blue)),
+    Container(width: 112, height: 112, decoration: const BoxDecoration(color: Color(0xFFF0E6FB), shape: BoxShape.circle), child: const Icon(Icons.shopping_bag_outlined, size: 48, color: _blue)),
     const SizedBox(height: 22), const Text('Your bag is waiting.', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: _ink)),
     const SizedBox(height: 8), const Text('Good things belong here. Add a product to get started.', textAlign: TextAlign.center, style: TextStyle(color: Color(0xFF85869A), fontSize: 12)),
     const SizedBox(height: 20), FilledButton(onPressed: () => Navigator.pop(context), style: FilledButton.styleFrom(backgroundColor: _blue, foregroundColor: Colors.white, padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 15)), child: const Text('EXPLORE PRODUCTS', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 10, letterSpacing: .7))),

@@ -17,8 +17,8 @@ class _LoginScreenState extends State<LoginScreen> {
   bool _showPassword = false;
   bool _loading = false;
   static const _ink = Color(0xFF17182E);
-  static const _blue = Color(0xFF4655E8);
-  static const _coral = Color(0xFFFF806B);
+  static const _blue = Color(0xFF7628D7);
+  static const _coral = Color(0xFF91D52B);
 
   Future<void> _login() async {
     if (!_formKey.currentState!.validate()) return;
@@ -47,16 +47,16 @@ class _LoginScreenState extends State<LoginScreen> {
     }),
   );
 
-  Widget _brandPanel({bool compact = false}) => Container(height: compact ? 205 : 520, padding: const EdgeInsets.all(30), decoration: BoxDecoration(gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF4655E8), Color(0xFF252958), Color(0xFF17182E)]), borderRadius: BorderRadius.circular(30)), child: Stack(children: [
+  Widget _brandPanel({bool compact = false}) => Container(height: compact ? 225 : 520, padding: EdgeInsets.all(compact ? 20 : 30), decoration: BoxDecoration(gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF7628D7), Color(0xFF252958), Color(0xFF17182E)]), borderRadius: BorderRadius.circular(30)), child: Stack(children: [
     Positioned(right: -45, top: -55, child: Container(width: 210, height: 210, decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: Colors.white.withAlpha(30), width: 28)))),
     Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-      Row(children: [Container(width: 43, height: 43, decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(14)), child: const Icon(Icons.shopping_bag_rounded, color: _blue)), const SizedBox(width: 11), const Text('SMARTCOMMERCE', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900, letterSpacing: 1.4, fontSize: 12))]),
+      Image.asset('assets/branding/smartcommerce_logo.png', width: compact ? 125 : 220, height: compact ? 72 : 135, fit: BoxFit.contain, alignment: Alignment.centerLeft),
       if (!compact) const Spacer(),
-      const Text('Shop smart.\nLive better.', style: TextStyle(color: Colors.white, fontSize: 38, height: 1.05, letterSpacing: -1.4, fontWeight: FontWeight.w900)),
-      const SizedBox(height: 12),
-      const Text('Your everyday essentials, thoughtfully gathered in one place.', style: TextStyle(color: Color(0xFFDDE0FF), fontSize: 12, height: 1.5)),
-      const SizedBox(height: 18),
-      Row(children: [Container(width: 8, height: 8, decoration: const BoxDecoration(color: _coral, shape: BoxShape.circle)), const SizedBox(width: 8), const Text('A smarter marketplace experience', style: TextStyle(color: Colors.white70, fontSize: 10, fontWeight: FontWeight.w700))]),
+      const Text('Shop smart.\nLive better.', style: TextStyle(color: Colors.white, fontSize: compact ? 27 : 38, height: 1.05, letterSpacing: -1.4, fontWeight: FontWeight.w900)),
+      SizedBox(height: compact ? 5 : 12),
+      Text('Your everyday essentials, thoughtfully gathered in one place.', style: TextStyle(color: Color(0xFFEADCF8), fontSize: compact ? 10 : 12, height: 1.5)),
+      if (!compact) const SizedBox(height: 18),
+      if (!compact) Row(children: [Container(width: 8, height: 8, decoration: const BoxDecoration(color: _coral, shape: BoxShape.circle)), const SizedBox(width: 8), const Text('A smarter marketplace experience', style: TextStyle(color: Colors.white70, fontSize: 10, fontWeight: FontWeight.w700))]),
     ]),
   ]));
 

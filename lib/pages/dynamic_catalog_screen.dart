@@ -20,7 +20,7 @@ class _DynamicCatalogScreenState extends State<DynamicCatalogScreen> {
   String _category = 'All';
   static const _categories = ['All', 'Electronics', 'Accessories', 'Home Office', 'Gaming'];
   static const _ink = Color(0xFF17182E);
-  static const _blue = Color(0xFF4655E8);
+  static const _blue = Color(0xFF7628D7);
 
   List<Product> get _visibleProducts {
     final matches = LocalData.searchProducts(_searchController.text.trim());
@@ -53,7 +53,7 @@ class _DynamicCatalogScreenState extends State<DynamicCatalogScreen> {
         constraints: const BoxConstraints(maxWidth: 1050),
         child: Column(children: [
           Padding(padding: const EdgeInsets.fromLTRB(18, 17, 18, 14), child: Container(width: double.infinity, padding: const EdgeInsets.all(21), decoration: BoxDecoration(color: _ink, borderRadius: BorderRadius.circular(22)), child: const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('EVERYTHING, IN ONE PLACE', style: TextStyle(color: Color(0xFFFF806B), fontSize: 9, letterSpacing: 1.7, fontWeight: FontWeight.w900)),
+            Text('EVERYTHING, IN ONE PLACE', style: TextStyle(color: Color(0xFF91D52B), fontSize: 9, letterSpacing: 1.7, fontWeight: FontWeight.w900)),
             SizedBox(height: 8), Text('Explore the collection.', style: TextStyle(color: Colors.white, fontSize: 25, fontWeight: FontWeight.w900, letterSpacing: -.7)),
             SizedBox(height: 5), Text('Find the right gear for your everyday.', style: TextStyle(color: Color(0xFFD9DAF5), fontSize: 11)),
           ]))),

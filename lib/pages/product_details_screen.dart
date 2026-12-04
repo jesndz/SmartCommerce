@@ -15,8 +15,8 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
   int _quantity = 1;
   bool _favorite = false;
   static const _ink = Color(0xFF17182E);
-  static const _blue = Color(0xFF4655E8);
-  static const _coral = Color(0xFFFF806B);
+  static const _blue = Color(0xFF7628D7);
+  static const _coral = Color(0xFF91D52B);
 
   void _openCart() => Navigator.push(context, MaterialPageRoute(builder: (_) => const CartScreen())).then((_) { if (mounted) setState(() {}); });
 
@@ -41,7 +41,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
     );
   }
 
-  Widget _photo(Product p) => Container(height: MediaQuery.of(context).size.width > 760 ? 520 : 300, width: double.infinity, padding: const EdgeInsets.all(30), decoration: BoxDecoration(gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFFE7E9FF), Color(0xFFF4F1FF)]), borderRadius: BorderRadius.circular(30)), child: Stack(children: [
+  Widget _photo(Product p) => Container(height: MediaQuery.of(context).size.width > 760 ? 520 : 300, width: double.infinity, padding: const EdgeInsets.all(30), decoration: BoxDecoration(gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFFF0E6FB), Color(0xFFF5F0FB)]), borderRadius: BorderRadius.circular(30)), child: Stack(children: [
     Positioned(top: 0, right: 0, child: Icon(Icons.auto_awesome_rounded, size: 70, color: _blue.withAlpha(30))),
     Center(child: Image.asset(p.imageUrl, fit: BoxFit.contain, errorBuilder: (_, __, ___) => const Icon(Icons.image_not_supported_outlined, size: 65, color: _blue))),
     Positioned(left: 0, bottom: 0, child: Container(padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8), decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(30)), child: Text(p.category.toUpperCase(), style: const TextStyle(color: _blue, fontSize: 9, letterSpacing: 1, fontWeight: FontWeight.w900)))),
@@ -69,5 +69,5 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
     const Center(child: Text('Academic demo checkout · No real payment required', style: TextStyle(fontSize: 10, color: Color(0xFF9293A2)))),
   ]);
 
-  Widget _qtyButton(IconData icon, VoidCallback? onTap) => Material(color: const Color(0xFFE9EAFE), borderRadius: BorderRadius.circular(11), child: InkWell(onTap: onTap, borderRadius: BorderRadius.circular(11), child: SizedBox(width: 36, height: 36, child: Icon(icon, size: 17, color: onTap == null ? Colors.black26 : _blue))));
+  Widget _qtyButton(IconData icon, VoidCallback? onTap) => Material(color: const Color(0xFFF0E6FB), borderRadius: BorderRadius.circular(11), child: InkWell(onTap: onTap, borderRadius: BorderRadius.circular(11), child: SizedBox(width: 36, height: 36, child: Icon(icon, size: 17, color: onTap == null ? Colors.black26 : _blue))));
 }

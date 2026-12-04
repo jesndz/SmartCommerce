@@ -21,8 +21,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
   final Set<String> _favorites = <String>{};
 
   static const _ink = Color(0xFF17182E);
-  static const _blue = Color(0xFF4655E8);
-  static const _coral = Color(0xFFFF806B);
+  static const _blue = Color(0xFF7628D7);
+  static const _coral = Color(0xFF91D52B);
   static const _paper = Color(0xFFF6F6FA);
   static const _categories = [
     ('All', Icons.grid_view_rounded),
@@ -88,8 +88,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
             child: Row(children: [
               Builder(builder: (ctx) => _roundAction(Icons.menu_rounded, () => Scaffold.of(ctx).openDrawer())),
               const SizedBox(width: 13),
-              Container(width: 42, height: 42, decoration: BoxDecoration(color: _ink, borderRadius: BorderRadius.circular(14)),
-                child: const Icon(Icons.shopping_bag_rounded, color: Colors.white, size: 22)),
+              Container(width: 46, height: 46, decoration: BoxDecoration(color: const Color(0xFFF0E6FB), borderRadius: BorderRadius.circular(14)), padding: const EdgeInsets.all(3),
+                child: Image.asset('assets/branding/smartcommerce_mark.png', fit: BoxFit.contain)),
               const SizedBox(width: 10),
               const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text('SMARTCOMMERCE', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w900, letterSpacing: 1.2, color: _ink)),
@@ -170,7 +170,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   Widget _hero(BuildContext context, Product? product, bool wide) => Container(
     constraints: const BoxConstraints(minHeight: 260), clipBehavior: Clip.antiAlias,
-    decoration: BoxDecoration(gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF22264F), Color(0xFF4655E8), Color(0xFF7A75F5)]), borderRadius: BorderRadius.circular(30)),
+    decoration: BoxDecoration(gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF22264F), Color(0xFF7628D7), Color(0xFF9B63EB)]), borderRadius: BorderRadius.circular(30)),
     child: Stack(children: [
       Positioned(right: -45, top: -85, child: Container(width: 270, height: 270, decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: Colors.white.withAlpha(25), width: 35)))),
       Positioned(right: 25, bottom: -55, child: Icon(Icons.auto_awesome_rounded, size: 230, color: Colors.white.withAlpha(18))),
@@ -180,7 +180,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           const SizedBox(height: 20),
           Text('Good finds.\nGreat feelings.', style: TextStyle(color: Colors.white, fontSize: wide ? 43 : 32, height: 1.02, fontWeight: FontWeight.w900, letterSpacing: -1.6)),
           const SizedBox(height: 12),
-          const Text('Thoughtful tech and everyday essentials,\nall in one smarter marketplace.', style: TextStyle(color: Color(0xFFE2E4FF), fontSize: 12, height: 1.5)),
+          const Text('Thoughtful tech and everyday essentials,\nall in one smarter marketplace.', style: TextStyle(color: Color(0xFFE8D8F8), fontSize: 12, height: 1.5)),
           const SizedBox(height: 22),
           FilledButton(onPressed: () { setState(() { _category = 'All'; _search.clear(); }); }, style: FilledButton.styleFrom(backgroundColor: Colors.white, foregroundColor: _ink, padding: const EdgeInsets.symmetric(horizontal: 19, vertical: 15)), child: const Row(mainAxisSize: MainAxisSize.min, children: [Text('Explore collection', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 11)), SizedBox(width: 10), Icon(Icons.arrow_forward_rounded, size: 16)])),
         ])),

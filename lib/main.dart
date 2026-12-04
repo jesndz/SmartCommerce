@@ -10,11 +10,11 @@ class SmartCommerceApp extends StatelessWidget {
   const SmartCommerceApp({super.key});
 
   static const _ink = Color(0xFF17182E);
-  static const _blue = Color(0xFF4655E8);
+  static const _blue = Color(0xFF7628D7);
 
   @override
   Widget build(BuildContext context) {
-    final scheme = ColorScheme.fromSeed(seedColor: _blue, primary: _blue, secondary: const Color(0xFFFF806B), surface: Colors.white);
+    final scheme = ColorScheme.fromSeed(seedColor: _blue, primary: _blue, secondary: const Color(0xFF91D52B), surface: Colors.white);
     return MaterialApp(
       title: 'SmartCommerce 3.0',
       debugShowCheckedModeBanner: false,

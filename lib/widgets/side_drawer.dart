@@ -23,7 +23,7 @@ class SideDrawer extends StatelessWidget {
               gradient: LinearGradient(
                 colors: [
                   const Color(0xFF17182E),
-                  const Color(0xFF4655E8),
+                  const Color(0xFF7628D7),
                 ],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
@@ -46,16 +46,7 @@ class SideDrawer extends StatelessWidget {
                 shape: BoxShape.circle,
                 border: Border.all(color: Colors.white, width: 2),
               ),
-              child: Center(
-                child: Text(
-                  _getInitials(user?.fullName ?? 'G'),
-                  style: TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.bold,
-                    color: const Color(0xFF4655E8),
-                  ),
-                ),
-              ),
+              child: Padding(padding: const EdgeInsets.all(5), child: Image.asset('assets/branding/smartcommerce_mark.png', fit: BoxFit.contain)),
             ),
           ),
           // Navigation Items
@@ -174,7 +165,7 @@ class SideDrawer extends StatelessWidget {
                     icon: const Icon(Icons.logout, size: 18),
                     label: const Text('Logout'),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFFFF806B),
+                      backgroundColor: const Color(0xFF91D52B),
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(vertical: 12),
                       shape: RoundedRectangleBorder(
@@ -201,12 +192,12 @@ class SideDrawer extends StatelessWidget {
       leading: Container(
         padding: const EdgeInsets.all(8),
         decoration: BoxDecoration(
-          color: const Color(0xFFE9EAFE),
+          color: const Color(0xFFF0E6FB),
           borderRadius: BorderRadius.circular(12),
         ),
         child: Icon(
           icon,
-          color: const Color(0xFF4655E8),
+          color: const Color(0xFF7628D7),
         ),
       ),
       title: Text(

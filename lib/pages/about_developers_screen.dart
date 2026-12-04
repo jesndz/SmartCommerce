@@ -23,7 +23,7 @@ class AboutDevelopersScreen extends StatelessWidget {
               padding: const EdgeInsets.all(24),
               decoration: BoxDecoration(
                 gradient: LinearGradient(
-                  colors: [const Color(0xFF17182E), const Color(0xFF4655E8)],
+                  colors: [const Color(0xFF17182E), const Color(0xFF7628D7)],
                 ),
                 borderRadius: BorderRadius.circular(26),
               ),
@@ -61,7 +61,7 @@ class AboutDevelopersScreen extends StatelessWidget {
                   'and implementation of the SmartCommerce application with focus on responsive design and '
                   'user experience.',
               skills: ['Flutter', 'Dart', 'UI/UX Design', 'Firebase'],
-              avatarColor: const Color(0xFF4655E8),
+              avatarColor: const Color(0xFF7628D7),
               initials: 'EM',
               githubUrl: 'https://github.com/yangyang-cpu',
               linkedUrl: 'https://linkedin.com/in/dyankrisnakenpaz',
@@ -224,7 +224,7 @@ class AboutDevelopersScreen extends StatelessWidget {
                 const SizedBox(width: 16),
                 _buildSocialButton(
                   icon: Icons.business,
-                  color: const Color(0xFF4655E8),
+                  color: const Color(0xFF7628D7),
                   onTap: () {
                     _showComingSoon(context);
                   },
@@ -237,7 +237,7 @@ class AboutDevelopersScreen extends StatelessWidget {
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
                 border: Border(
-                  left: BorderSide(color: const Color(0xFF4655E8), width: 4),
+                  left: BorderSide(color: const Color(0xFF7628D7), width: 4),
                 ),
               ),
               child: const Column(
@@ -397,7 +397,7 @@ class AboutDevelopersScreen extends StatelessWidget {
                   if (linkedUrl != null)
                     _buildSocialButton(
                       icon: Icons.business,
-                      color: const Color(0xFF4655E8),
+                      color: const Color(0xFF7628D7),
                       onTap: () => _launchUrl(context, linkedUrl, 'LinkedIn'),
                     ),
                   if (linkedUrl != null && facebookUrl != null)
@@ -405,7 +405,7 @@ class AboutDevelopersScreen extends StatelessWidget {
                   if (facebookUrl != null)
                     _buildSocialButton(
                       icon: Icons.facebook,
-                      color: const Color(0xFF4655E8),
+                      color: const Color(0xFF7628D7),
                       onTap: () => _launchUrl(context, facebookUrl, 'Facebook'),
                     ),
                 ],
