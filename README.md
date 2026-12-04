@@ -84,3 +84,8 @@ Commit or upload changes to the `main` branch. GitHub Actions will rebuild and r
 - The build runs on GitHub's servers; local Flutter/Dart setup is not required.
 - GitHub Pages hosts static files. The app's current authentication and data remain demonstration-only and are not secured by hosting.
 - First deployment can take several minutes. GitHub displays the published address under **Settings → Pages** and in the deployment job.
+
+## Storefront refinements (2.1)
+- Product sorting by featured order, price, rating, and name.
+- More compact product cards with stock availability indicators.
+- Quick-add is disabled when an item is out of stock.

@@ -19,6 +19,26 @@ class _DashboardScreenState extends State<DashboardScreen> {
   final _searchController = TextEditingController();
   List<Product> _filteredProducts = [];
   String _selectedCategory = 'All';
+  String _sortOption = 'Featured';
+
+  List<Product> _applySort(List<Product> products) {
+    final sorted = List<Product>.from(products);
+    switch (_sortOption) {
+      case 'Price: Low to high':
+        sorted.sort((a, b) => a.price.compareTo(b.price));
+        break;
+      case 'Price: High to low':
+        sorted.sort((a, b) => b.price.compareTo(a.price));
+        break;
+      case 'Top rated':
+        sorted.sort((a, b) => b.rating.compareTo(a.rating));
+        break;
+      case 'Name: A to Z':
+        sorted.sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
+        break;
+    }
+    return sorted;
+  }
 
   static const _categories = [
     'All',
@@ -31,15 +51,15 @@ class _DashboardScreenState extends State<DashboardScreen> {
   @override
   void initState() {
     super.initState();
-    _filteredProducts = List<Product>.from(LocalData.products);
+    _filteredProducts = _applySort(LocalData.products);
   }
 
   void _filterProducts() {
     final results = LocalData.searchProducts(_searchController.text.trim());
     setState(() {
-      _filteredProducts = _selectedCategory == 'All'
+      _filteredProducts = _applySort(_selectedCategory == 'All'
           ? results
-          : results.where((p) => p.category == _selectedCategory).toList();
+          : results.where((p) => p.category == _selectedCategory).toList());
     });
   }
 
@@ -47,9 +67,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
     setState(() {
       _selectedCategory = category;
       final results = LocalData.searchProducts(_searchController.text.trim());
-      _filteredProducts = category == 'All'
+      _filteredProducts = _applySort(category == 'All'
           ? results
-          : results.where((p) => p.category == category).toList();
+          : results.where((p) => p.category == category).toList());
     });
   }
 
@@ -265,6 +285,40 @@ class _DashboardScreenState extends State<DashboardScreen> {
                             fontWeight: FontWeight.w600,
                           ),
                         ),
+                        const SizedBox(width: 8),
+                        PopupMenuButton<String>(
+                          tooltip: 'Sort products',
+                          initialValue: _sortOption,
+                          onSelected: (value) {
+                            setState(() {
+                              _sortOption = value;
+                              final results = LocalData.searchProducts(_searchController.text.trim());
+                              final categoryResults = _selectedCategory == 'All'
+                                  ? results
+                                  : results.where((p) => p.category == _selectedCategory).toList();
+                              _filteredProducts = _applySort(categoryResults);
+                            });
+                          },
+                          itemBuilder: (context) => [
+                            for (final option in ['Featured', 'Price: Low to high', 'Price: High to low', 'Top rated', 'Name: A to Z'])
+                              PopupMenuItem<String>(value: option, child: Text(option)),
+                          ],
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(10),
+                              border: Border.all(color: const Color(0xFFE4E6EF)),
+                            ),
+                            child: const Row(
+                              children: [
+                                Icon(Icons.sort_rounded, size: 16, color: Color(0xFF555B6E)),
+                                SizedBox(width: 4),
+                                Text('Sort', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Color(0xFF555B6E))),
+                              ],
+                            ),
+                          ),
+                        ),
                       ],
                     ),
                   ),
@@ -319,10 +373,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
   }
 
   double _cardAspectRatio(int columns) {
-    if (columns == 2) return 0.69;
-    if (columns == 3) return 0.70;
-    if (columns == 4) return 0.72;
-    return 0.74;
+    if (columns == 2) return 0.88;
+    if (columns == 3) return 0.90;
+    if (columns == 4) return 0.92;
+    return 0.94;
   }
 
   Widget _buildWelcomeBanner() {

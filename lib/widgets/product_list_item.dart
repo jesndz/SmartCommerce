@@ -62,7 +62,7 @@ class ProductListItem extends StatelessWidget {
         onTap: onTap,
         child: LayoutBuilder(
           builder: (context, constraints) {
-            final imageHeight = constraints.maxHeight * .48;
+            final imageHeight = constraints.maxHeight * .54;
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -141,6 +141,21 @@ class ProductListItem extends StatelessWidget {
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
+                            const Spacer(),
+                            Flexible(
+                              child: Text(
+                                product.stockQuantity > 0 ? 'In stock' : 'Out of stock',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: 9,
+                                  fontWeight: FontWeight.w700,
+                                  color: product.stockQuantity > 0
+                                      ? const Color(0xFF23845B)
+                                      : const Color(0xFFBE4141),
+                                ),
+                              ),
+                            ),
                           ],
                         ),
                         const Spacer(),
@@ -162,10 +177,12 @@ class ProductListItem extends StatelessWidget {
                             ),
                             const SizedBox(width: 5),
                             Material(
-                              color: const Color(0xFF292A78),
+                              color: product.stockQuantity > 0
+                                  ? const Color(0xFF292A78)
+                                  : const Color(0xFFB8BAC7),
                               borderRadius: BorderRadius.circular(9),
                               child: InkWell(
-                                onTap: onAddToCart,
+                                onTap: product.stockQuantity > 0 ? onAddToCart : null,
                                 borderRadius: BorderRadius.circular(9),
                                 child: const SizedBox(
                                   width: 32,
