@@ -1,14 +1,99 @@
 import 'package:flutter/material.dart';
 import '../data/local_storage.dart';
 
-class CartScreen extends StatefulWidget { const CartScreen({super.key}); @override State<CartScreen> createState()=>_CartScreenState(); }
+class CartScreen extends StatefulWidget {
+  const CartScreen({super.key});
+  @override
+  State<CartScreen> createState() => _CartScreenState();
+}
+
 class _CartScreenState extends State<CartScreen> {
-  static const ink=Color(0xFF201A35); static const violet=Color(0xFF6546D7); static const lime=Color(0xFFD9F36A);
-  String money(double n)=>'₱${n.toStringAsFixed(2)}';
-  @override Widget build(BuildContext context){final items=LocalData.cart.values.toList(); final total=LocalData.getCartTotal(); return Scaffold(backgroundColor:const Color(0xFFF7F6F2),appBar:AppBar(title:const Text('Your shopping bag'),backgroundColor:const Color(0xFFF7F6F2),foregroundColor:ink,elevation:0),body:items.isEmpty?_empty():LayoutBuilder(builder:(context,c){final wide=c.maxWidth>760; final list=ListView.separated(padding:const EdgeInsets.all(18),itemCount:items.length,separatorBuilder:(_,__)=>const SizedBox(height:12),itemBuilder:(context,i){final item=items[i];return Container(padding:const EdgeInsets.all(12),decoration:BoxDecoration(color:Colors.white,borderRadius:BorderRadius.circular(18),border:Border.all(color:const Color(0xFFECE9E3))),child:Row(children:[Container(width:92,height:92,padding:const EdgeInsets.all(8),decoration:BoxDecoration(color:const Color(0xFFF1F0EC),borderRadius:BorderRadius.circular(14)),child:Image.asset(item.product.imageUrl,fit:BoxFit.contain)),const SizedBox(width:13),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(item.product.name,style:const TextStyle(fontWeight:FontWeight.w800,color:ink)),Text(money(item.product.price),style:const TextStyle(color:violet,fontWeight:FontWeight.w800)),const SizedBox(height:8),Row(children:[_qtyButton(Icons.remove,()=>_change(item.product.id,item.quantity-1)),Padding(padding:const EdgeInsets.symmetric(horizontal:12),child:Text('${item.quantity}',style:const TextStyle(fontWeight:FontWeight.w900))),_qtyButton(Icons.add,()=>_change(item.product.id,item.quantity+1)),const Spacer(),IconButton(onPressed:()=>setState(()=>LocalData.removeFromCart(item.product.id)),icon:const Icon(Icons.delete_outline,color:Colors.redAccent))])])),]));}); final summary=Container(padding:const EdgeInsets.all(20),decoration:BoxDecoration(color:Colors.white,borderRadius:BorderRadius.circular(22),border:Border.all(color:const Color(0xFFECE9E3))),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[const Text('ORDER SUMMARY',style:TextStyle(fontSize:11,fontWeight:FontWeight.w900,letterSpacing:1.2,color:ink)),const SizedBox(height:18),_line('Items (${LocalData.getCartItemCount()})',money(total)),const SizedBox(height:10),_line('Delivery','Calculated at checkout'),const Divider(height:25),_line('Total',money(total),bold:true),const SizedBox(height:18),SizedBox(width:double.infinity,child:FilledButton.icon(style:FilledButton.styleFrom(backgroundColor:ink,foregroundColor:lime,padding:const EdgeInsets.symmetric(vertical:16)),onPressed:_checkout,icon:const Icon(Icons.lock_outline),label:const Text('Complete checkout',style:TextStyle(fontWeight:FontWeight.w900)))),const SizedBox(height:8),const Text('Demo checkout • No real payment is collected',textAlign:TextAlign.center,style:TextStyle(fontSize:10,color:Colors.black45))])); if(wide)return Row(crossAxisAlignment:CrossAxisAlignment.start,children:[Expanded(child:list),SizedBox(width:340,child:Padding(padding:const EdgeInsets.fromLTRB(0,18,18,18),child:summary))]);return Column(children:[Expanded(child:list),Padding(padding:const EdgeInsets.all(16),child:summary)]);}));}
-  Widget _qtyButton(IconData icon,VoidCallback tap)=>InkWell(onTap:tap,borderRadius:BorderRadius.circular(8),child:Container(width:29,height:29,decoration:BoxDecoration(color:const Color(0xFFF0EEF8),borderRadius:BorderRadius.circular(8)),child:Icon(icon,size:16,color:ink)));
-  void _change(String id,int q){setState(()=>LocalData.updateQuantity(id,q));}
-  Widget _line(String label,String value,{bool bold=false})=>Row(children:[Expanded(child:Text(label,style:TextStyle(color:bold?ink:Colors.black54,fontWeight:bold?FontWeight.w900:FontWeight.w500))),Text(value,style:TextStyle(color:ink,fontWeight:bold?FontWeight.w900:FontWeight.w600))]);
-  Widget _empty()=>Center(child:Column(mainAxisSize:MainAxisSize.min,children:[Container(width:100,height:100,decoration:const BoxDecoration(color:Color(0xFFECE8FA),shape:BoxShape.circle),child:const Icon(Icons.shopping_bag_outlined,size:45,color:violet)),const SizedBox(height:20),const Text('Your bag is taking a break',style:TextStyle(fontSize:20,fontWeight:FontWeight.w900,color:ink)),const SizedBox(height:7),const Text('Add something you love and it will show up here.',style:TextStyle(color:Colors.black54)),const SizedBox(height:18),FilledButton(onPressed:()=>Navigator.pop(context),style:FilledButton.styleFrom(backgroundColor:ink,foregroundColor:lime),child:const Text('Explore products'))]));
-  Future<void> _checkout() async {if(LocalData.cart.isEmpty)return; final total=LocalData.getCartTotal(); final count=LocalData.getCartItemCount(); await showDialog<void>(context:context,barrierDismissible:false,builder:(dialogContext)=>Dialog(backgroundColor:Colors.white,shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(28)),child:Padding(padding:const EdgeInsets.fromLTRB(26,30,26,24),child:Column(mainAxisSize:MainAxisSize.min,children:[Container(width:88,height:88,padding:const EdgeInsets.all(13),decoration:const BoxDecoration(color:ink,shape:BoxShape.circle),child:Image.asset('assets/branding/smartcommerce_mark.png',fit:BoxFit.contain,errorBuilder:(_,__,___)=>const Icon(Icons.shopping_bag,color:lime,size:48))),const SizedBox(height:20),const Icon(Icons.check_circle_rounded,color:Color(0xFF3BA879),size:35),const SizedBox(height:10),const Text('Thank you for ordering!',textAlign:TextAlign.center,style:TextStyle(fontSize:23,fontWeight:FontWeight.w900,color:ink)),const SizedBox(height:9),const Text('Thank you for choosing SmartCommerce. We appreciate your purchase and hope you enjoy your new finds!',textAlign:TextAlign.center,style:TextStyle(height:1.5,color:Colors.black54)),const SizedBox(height:18),Container(width:double.infinity,padding:const EdgeInsets.all(14),decoration:BoxDecoration(color:const Color(0xFFF5F3FC),borderRadius:BorderRadius.circular(14)),child:Column(children:[Text('$count item(s) ordered',style:const TextStyle(color:ink,fontWeight:FontWeight.w700)),const SizedBox(height:4),Text(money(total),style:const TextStyle(color:violet,fontWeight:FontWeight.w900,fontSize:20))])),const SizedBox(height:20),SizedBox(width:double.infinity,child:FilledButton(style:FilledButton.styleFrom(backgroundColor:ink,foregroundColor:lime,padding:const EdgeInsets.symmetric(vertical:15)),onPressed:()=>Navigator.pop(dialogContext),child:const Text('Continue shopping',style:TextStyle(fontWeight:FontWeight.w900))))])))); if(!mounted)return; LocalData.clearCart(); setState((){}); Navigator.pop(context); }
+  static const _ink = Color(0xFF17182E);
+  static const _blue = Color(0xFF4655E8);
+  static const _coral = Color(0xFFFF806B);
+  String _money(double value) => '₱${value.toStringAsFixed(2)}';
+
+  @override
+  Widget build(BuildContext context) {
+    final items = LocalData.cart.values.toList();
+    final total = LocalData.getCartTotal();
+    return Scaffold(
+      backgroundColor: const Color(0xFFF6F6FA),
+      appBar: AppBar(backgroundColor: const Color(0xFFF6F6FA), foregroundColor: _ink, title: const Text('YOUR SHOPPING BAG', style: TextStyle(fontSize: 13, letterSpacing: 1.2, fontWeight: FontWeight.w900))),
+      body: items.isEmpty ? _empty() : LayoutBuilder(builder: (context, constraints) {
+        final wide = constraints.maxWidth > 780;
+        final list = ListView.separated(
+          padding: const EdgeInsets.fromLTRB(18, 18, 18, 24), itemCount: items.length,
+          separatorBuilder: (_, __) => const SizedBox(height: 12),
+          itemBuilder: (context, index) {
+            final item = items[index];
+            return Container(padding: const EdgeInsets.all(13), decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20), border: Border.all(color: const Color(0xFFE8E9F1))), child: Row(children: [
+              Container(width: 100, height: 100, padding: const EdgeInsets.all(9), decoration: BoxDecoration(color: const Color(0xFFF0F1FA), borderRadius: BorderRadius.circular(15)), child: Image.asset(item.product.imageUrl, fit: BoxFit.contain, errorBuilder: (_, __, ___) => const Icon(Icons.image_not_supported_outlined))),
+              const SizedBox(width: 14),
+              Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(item.product.category.toUpperCase(), style: const TextStyle(fontSize: 8, letterSpacing: 1, color: _blue, fontWeight: FontWeight.w900)),
+                const SizedBox(height: 5), Text(item.product.name, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w900, color: _ink, fontSize: 12)),
+                const SizedBox(height: 5), Text(_money(item.product.price), style: const TextStyle(color: _blue, fontWeight: FontWeight.w900, fontSize: 12)),
+                const SizedBox(height: 9), Row(children: [
+                  _qtyButton(Icons.remove, () => _change(item.product.id, item.quantity - 1)),
+                  Padding(padding: const EdgeInsets.symmetric(horizontal: 12), child: Text('${item.quantity}', style: const TextStyle(fontWeight: FontWeight.w900, color: _ink))),
+                  _qtyButton(Icons.add, item.quantity < item.product.stockQuantity ? () => _change(item.product.id, item.quantity + 1) : null),
+                  const Spacer(), IconButton(tooltip: 'Remove item', onPressed: () => setState(() => LocalData.removeFromCart(item.product.id)), icon: const Icon(Icons.delete_outline_rounded, color: _coral, size: 20)),
+                ]),
+              ])),
+            ]));
+          },
+        );
+        final summary = _summary(total);
+        if (wide) return Row(crossAxisAlignment: CrossAxisAlignment.start, children: [Expanded(child: list), SizedBox(width: 345, child: Padding(padding: const EdgeInsets.fromLTRB(0, 18, 18, 18), child: summary))]);
+        return Column(children: [Expanded(child: list), Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 16), child: summary)]);
+      }),
+    );
+  }
+
+  Widget _summary(double total) => Container(padding: const EdgeInsets.all(21), decoration: BoxDecoration(color: _ink, borderRadius: BorderRadius.circular(23)), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+    const Text('ORDER OVERVIEW', style: TextStyle(fontSize: 10, fontWeight: FontWeight.w900, letterSpacing: 1.6, color: Color(0xFFBFC4FF))),
+    const SizedBox(height: 18),
+    _line('Items (${LocalData.getCartItemCount()})', _money(total)),
+    const SizedBox(height: 12), _line('Delivery', 'Not charged in demo'),
+    const Padding(padding: EdgeInsets.symmetric(vertical: 15), child: Divider(color: Color(0xFF41435F), height: 1)),
+    _line('Total', _money(total), bold: true),
+    const SizedBox(height: 19),
+    SizedBox(width: double.infinity, child: FilledButton.icon(onPressed: _checkout, style: FilledButton.styleFrom(backgroundColor: _coral, foregroundColor: Colors.white, padding: const EdgeInsets.symmetric(vertical: 16), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))), icon: const Icon(Icons.lock_outline_rounded, size: 17), label: const Text('COMPLETE CHECKOUT', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 10, letterSpacing: .7)))),
+    const SizedBox(height: 10), const Text('Demo checkout · No real payment is collected', textAlign: TextAlign.center, style: TextStyle(fontSize: 9, color: Color(0xFFBFC0D0))),
+  ]));
+
+  Widget _line(String label, String value, {bool bold = false}) => Row(children: [Expanded(child: Text(label, style: TextStyle(color: bold ? Colors.white : const Color(0xFFBFC0D0), fontWeight: bold ? FontWeight.w900 : FontWeight.w500, fontSize: bold ? 13 : 11))), Text(value, style: TextStyle(color: bold ? const Color(0xFFFFA18F) : Colors.white, fontWeight: FontWeight.w900, fontSize: bold ? 16 : 11))]);
+
+  Widget _qtyButton(IconData icon, VoidCallback? tap) => Material(color: const Color(0xFFE9EAFE), borderRadius: BorderRadius.circular(9), child: InkWell(onTap: tap, borderRadius: BorderRadius.circular(9), child: SizedBox(width: 29, height: 29, child: Icon(icon, size: 15, color: tap == null ? Colors.black26 : _blue))));
+  void _change(String id, int quantity) => setState(() => LocalData.updateQuantity(id, quantity));
+
+  Widget _empty() => Center(child: Padding(padding: const EdgeInsets.all(25), child: Column(mainAxisSize: MainAxisSize.min, children: [
+    Container(width: 112, height: 112, decoration: const BoxDecoration(color: Color(0xFFE9EAFE), shape: BoxShape.circle), child: const Icon(Icons.shopping_bag_outlined, size: 48, color: _blue)),
+    const SizedBox(height: 22), const Text('Your bag is waiting.', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: _ink)),
+    const SizedBox(height: 8), const Text('Good things belong here. Add a product to get started.', textAlign: TextAlign.center, style: TextStyle(color: Color(0xFF85869A), fontSize: 12)),
+    const SizedBox(height: 20), FilledButton(onPressed: () => Navigator.pop(context), style: FilledButton.styleFrom(backgroundColor: _blue, foregroundColor: Colors.white, padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 15)), child: const Text('EXPLORE PRODUCTS', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 10, letterSpacing: .7))),
+  ])));
+
+  Future<void> _checkout() async {
+    if (LocalData.cart.isEmpty) return;
+    final total = LocalData.getCartTotal();
+    final count = LocalData.getCartItemCount();
+    final confirmed = await showDialog<bool>(context: context, builder: (dialogContext) => AlertDialog(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
+      title: const Text('Place demo order?', style: TextStyle(fontWeight: FontWeight.w900, color: _ink)),
+      content: Text('You are checking out $count item(s) with a total of ${_money(total)}. This is a demonstration only; no payment will be processed.'),
+      actions: [TextButton(onPressed: () => Navigator.pop(dialogContext, false), child: const Text('KEEP SHOPPING')), FilledButton(onPressed: () => Navigator.pop(dialogContext, true), style: FilledButton.styleFrom(backgroundColor: _blue), child: const Text('CONFIRM ORDER'))],
+    ));
+    if (confirmed != true || !mounted) return;
+    LocalData.clearCart();
+    setState(() {});
+    await showDialog<void>(context: context, builder: (dialogContext) => AlertDialog(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
+      icon: const Icon(Icons.check_circle_rounded, color: Color(0xFF2B9B70), size: 48),
+      title: const Text('Order confirmed!', textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.w900, color: _ink)),
+      content: const Text('Your demo order has been completed successfully.', textAlign: TextAlign.center),
+      actions: [Center(child: FilledButton(onPressed: () { Navigator.pop(dialogContext); Navigator.pop(context); }, style: FilledButton.styleFrom(backgroundColor: _blue), child: const Text('DONE')))],
+    ));
+  }
 }

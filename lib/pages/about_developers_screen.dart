@@ -6,10 +6,11 @@ class AboutDevelopersScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: const Color(0xFFF6F6FA),
       appBar: AppBar(
         title: const Text('About the Developers'),
-        backgroundColor: Colors.blue.shade700,
-        foregroundColor: Colors.white,
+        backgroundColor: const Color(0xFFF6F6FA),
+        foregroundColor: const Color(0xFF17182E),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
@@ -22,9 +23,9 @@ class AboutDevelopersScreen extends StatelessWidget {
               padding: const EdgeInsets.all(24),
               decoration: BoxDecoration(
                 gradient: LinearGradient(
-                  colors: [Colors.blue.shade700, Colors.blue.shade500],
+                  colors: [const Color(0xFF17182E), const Color(0xFF4655E8)],
                 ),
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(26),
               ),
               child: const Column(
                 children: [
@@ -60,7 +61,7 @@ class AboutDevelopersScreen extends StatelessWidget {
                   'and implementation of the SmartCommerce application with focus on responsive design and '
                   'user experience.',
               skills: ['Flutter', 'Dart', 'UI/UX Design', 'Firebase'],
-              avatarColor: Colors.blue.shade700,
+              avatarColor: const Color(0xFF4655E8),
               initials: 'EM',
               githubUrl: 'https://github.com/yangyang-cpu',
               linkedUrl: 'https://linkedin.com/in/dyankrisnakenpaz',
@@ -223,7 +224,7 @@ class AboutDevelopersScreen extends StatelessWidget {
                 const SizedBox(width: 16),
                 _buildSocialButton(
                   icon: Icons.business,
-                  color: Colors.blue.shade700,
+                  color: const Color(0xFF4655E8),
                   onTap: () {
                     _showComingSoon(context);
                   },
@@ -236,7 +237,7 @@ class AboutDevelopersScreen extends StatelessWidget {
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
                 border: Border(
-                  left: BorderSide(color: Colors.blue.shade700, width: 4),
+                  left: BorderSide(color: const Color(0xFF4655E8), width: 4),
                 ),
               ),
               child: const Column(
@@ -396,7 +397,7 @@ class AboutDevelopersScreen extends StatelessWidget {
                   if (linkedUrl != null)
                     _buildSocialButton(
                       icon: Icons.business,
-                      color: Colors.blue.shade700,
+                      color: const Color(0xFF4655E8),
                       onTap: () => _launchUrl(context, linkedUrl, 'LinkedIn'),
                     ),
                   if (linkedUrl != null && facebookUrl != null)
@@ -404,7 +405,7 @@ class AboutDevelopersScreen extends StatelessWidget {
                   if (facebookUrl != null)
                     _buildSocialButton(
                       icon: Icons.facebook,
-                      color: Colors.blue.shade800,
+                      color: const Color(0xFF4655E8),
                       onTap: () => _launchUrl(context, facebookUrl, 'Facebook'),
                     ),
                 ],

@@ -3,61 +3,15 @@ import 'package:flutter/material.dart';
 class CartBadge extends StatelessWidget {
   final int itemCount;
   final VoidCallback onTap;
-
-  const CartBadge({
-    super.key,
-    required this.itemCount,
-    required this.onTap,
-  });
+  const CartBadge({super.key, required this.itemCount, required this.onTap});
 
   @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      child: Stack(
-        children: [
-          Container(
-            margin: const EdgeInsets.all(8),
-            padding: const EdgeInsets.all(8),
-            decoration: BoxDecoration(
-              color: Colors.white.withAlpha(51),
-              shape: BoxShape.circle,
-            ),
-            child: const Icon(
-              Icons.shopping_cart,
-              color: Colors.white,
-              size: 24,
-            ),
-          ),
-          if (itemCount > 0)
-            Positioned(
-              right: 4,
-              top: 4,
-              child: Container(
-                padding: const EdgeInsets.all(2),
-                decoration: BoxDecoration(
-                  color: Colors.red,
-                  borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: Colors.blue.shade700, width: 2),
-                ),
-                constraints: const BoxConstraints(
-                  minWidth: 20,
-                  minHeight: 20,
-                ),
-                child: Center(
-                  child: Text(
-                    itemCount.toString(),
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 10,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-        ],
-      ),
-    );
-  }
+  Widget build(BuildContext context) => Material(
+    color: Colors.white,
+    borderRadius: BorderRadius.circular(14),
+    child: InkWell(onTap: onTap, borderRadius: BorderRadius.circular(14), child: SizedBox(width: 42, height: 42, child: Stack(alignment: Alignment.center, children: [
+      const Icon(Icons.shopping_bag_outlined, color: Color(0xFF17182E), size: 21),
+      if (itemCount > 0) Positioned(right: 5, top: 4, child: Container(padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2), constraints: const BoxConstraints(minWidth: 16, minHeight: 16), decoration: BoxDecoration(color: const Color(0xFFFF806B), borderRadius: BorderRadius.circular(20), border: Border.all(color: Colors.white, width: 1.5)), child: Text(itemCount > 99 ? '99+' : '$itemCount', textAlign: TextAlign.center, style: const TextStyle(color: Colors.white, fontSize: 8, fontWeight: FontWeight.w900)))),
+    ]))),
+  );
 }

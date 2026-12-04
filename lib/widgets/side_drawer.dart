@@ -22,8 +22,8 @@ class SideDrawer extends StatelessWidget {
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 colors: [
-                  const Color(0xFF201A35),
-                  const Color(0xFF6546D7),
+                  const Color(0xFF17182E),
+                  const Color(0xFF4655E8),
                 ],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
@@ -52,7 +52,7 @@ class SideDrawer extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
-                    color: const Color(0xFF6546D7),
+                    color: const Color(0xFF4655E8),
                   ),
                 ),
               ),
@@ -150,7 +150,7 @@ class SideDrawer extends StatelessWidget {
               children: [
                 // App Version
                 Text(
-                  'SmartCommerce v1.0.0',
+                  'SmartCommerce 3.0.0',
                   style: TextStyle(
                     fontSize: 12,
                     color: Colors.grey.shade600,
@@ -174,11 +174,11 @@ class SideDrawer extends StatelessWidget {
                     icon: const Icon(Icons.logout, size: 18),
                     label: const Text('Logout'),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.red.shade600,
+                      backgroundColor: const Color(0xFFFF806B),
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(vertical: 12),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8),
+                        borderRadius: BorderRadius.circular(12),
                       ),
                     ),
                   ),
@@ -201,12 +201,12 @@ class SideDrawer extends StatelessWidget {
       leading: Container(
         padding: const EdgeInsets.all(8),
         decoration: BoxDecoration(
-          color: const Color(0xFFF0EDFA),
-          borderRadius: BorderRadius.circular(8),
+          color: const Color(0xFFE9EAFE),
+          borderRadius: BorderRadius.circular(12),
         ),
         child: Icon(
           icon,
-          color: const Color(0xFF6546D7),
+          color: const Color(0xFF4655E8),
         ),
       ),
       title: Text(

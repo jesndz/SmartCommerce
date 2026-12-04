@@ -58,7 +58,7 @@ class _SplashScreenState extends State<SplashScreen>
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [Color(0xFF020824), Color(0xFF071B50), Color(0xFF160A45)],
+            colors: [Color(0xFF17182E), Color(0xFF303A9A), Color(0xFF4655E8)],
           ),
         ),
         child: SafeArea(
@@ -87,15 +87,15 @@ class _SplashScreenState extends State<SplashScreen>
                         width: 150,
                         child: LinearProgressIndicator(
                           minHeight: 3,
-                          backgroundColor: Color(0x553D72FF),
+                          backgroundColor: Color(0x55FFFFFF),
                           valueColor: AlwaysStoppedAnimation<Color>(
-                            Color(0xFF36D8FF),
+                            Color(0xFFFF806B),
                           ),
                         ),
                       ),
                       const SizedBox(height: 14),
                       const Text(
-                        'Preparing your marketplace experience',
+                        'A smarter way to shop starts here',
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           color: Colors.white70,

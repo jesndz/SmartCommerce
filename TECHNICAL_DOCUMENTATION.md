@@ -25,16 +25,18 @@ The application includes a splash screen, login and registration, a product dash
 
 ## 3. User Interface (UI) Design
 
-Include screenshots captured from the running updated application. The screenshots must show the actual application, not mockups.
+SmartCommerce 3.0 uses an editorial marketplace visual direction with midnight-ink, electric-blue, soft-lavender, and coral accents. The dashboard is structured around a promotional feature panel, product discovery controls, category chips, sorting, and a responsive product grid. Product cards support quick-add and local favorite toggles. Product details use a large product image area, rating and stock information, quantity selection, and add-to-bag feedback. The cart uses an order summary panel, quantity controls, remove actions, and a demo checkout confirmation.
+
+Include screenshots captured from the running updated application. The screenshots must show the actual application, not mockups. The current source package intentionally retains screenshot placeholders until screenshots can be captured from a running Flutter build.
 
 | Required screen | Screenshot to insert | Description |
 |---|---|---|
 | Splash Screen | `[Insert actual Splash Screen screenshot]` | Displays the SmartCommerce branding and transitions to Login. |
 | Login/Register | `[Insert actual Login and Registration screenshots]` | Validates required input and checks/registers users in the local User list. |
-| Dashboard | `[Insert actual Dashboard screenshot]` | Displays searchable, filterable product cards in a responsive grid. |
-| Product Details | `[Insert actual Product Details screenshot]` | Shows product information and quantity selection before adding to cart. |
-| Shopping Cart | `[Insert actual Shopping Cart screenshot]` | Displays selected products, quantities, item totals, and cart total. |
-| About Page | `[Insert actual About App screenshot]` | Provides application and privacy information. The developer information screen may be included as an additional screenshot. |
+| Dashboard | `[Insert actual Dashboard screenshot]` | Displays the new editorial storefront, responsive searchable product grid, category filters, sorting, favorites, and quick-add actions. |
+| Product Details | `[Insert actual Product Details screenshot]` | Shows the redesigned product presentation, rating, live stock, quantity stepper, and add-to-bag action. |
+| Shopping Cart | `[Insert actual Shopping Cart screenshot]` | Displays editable cart rows, stock-aware quantity controls, remove actions, order summary, and demo checkout confirmation. |
+| About Page | `[Insert actual About App screenshot]` | Provides refreshed application information, prototype data limitations, and privacy context. Include the developer information screen as an additional screenshot. |
 
 ## 4. Data Architecture and Model Design
 
@@ -114,8 +116,8 @@ The source archive does not contain a development issue log, so this section avo
 
 | Identified issue / consideration | Encountered during | Solution applied |
 |---|---|---|
-| The instructor requires both grid and list catalog demonstrations. | Requirement-to-source compliance review | Added a dedicated Dynamic Catalog screen using `ListView.builder`, sharing `LocalData.products` with the dashboard grid. |
-| Cart quantities must not exceed product inventory. | Cart and product-detail flow review | Added stock-aware checks when adding quantities and capped cart quantity updates at the product's available stock. |
+| The instructor requires both grid and list catalog demonstrations. | Requirement-to-source compliance review | Retained a dedicated Dynamic Catalog screen using `ListView.builder`, sharing `LocalData.products` with the dashboard `GridView.builder`; refreshed both catalog presentations. |
+| Cart quantities must not exceed product inventory. | Cart and product-detail flow review | Kept stock-aware checks when adding quantities and capped cart quantity updates at the product's available stock; surfaced stock status in product and cart interfaces. |
 | Local storage can be mistaken for persistent storage. | Data architecture documentation | Explicitly documented that in-memory user/cart data may reset after refresh or restart. |
 
 ## 6. Conclusion and Future Enhancements
