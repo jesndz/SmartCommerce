@@ -8,6 +8,7 @@ This package is based on the original `FINALS_MAD3C.zip` Flutter project. The ex
 2. **Login screen** – displays the same full logo, email/password validation, password visibility toggle, and a Create Account link.
 3. **Registration screen** – reuses the SmartCommerce logo and retains the existing registration form.
 4. **Dashboard** – successful login transitions to the existing `DashboardScreen`; a compact SmartCommerce symbol is now shown in the app bar.
+5. **Dynamic Catalog** – the drawer opens a dedicated `DynamicCatalogScreen` using `ListView.builder` and the same `LocalData.products` list used by the dashboard grid.
 
 Logout continues to use the existing drawer action and returns the user to the login screen.
 
@@ -42,6 +43,15 @@ You can also register an account from the Create Account screen. In this prototy
 
 - `assets/branding/smartcommerce_logo.png` – approved full logo used on splash, login, and registration screens.
 - `assets/branding/smartcommerce_mark.png` – icon crop used in the dashboard app bar.
+
+## Course requirement coverage
+
+- Dashboard product cards use `GridView.builder`.
+- Dynamic Catalog uses `ListView.builder` with the shared local product data.
+- Drawer navigation and `Navigator.push` are used for screen navigation.
+- Cart changes are reflected with `setState()` in the relevant screens.
+- Cart additions and quantity updates are checked against product stock.
+- See `TECHNICAL_DOCUMENTATION.md` for the seven-section report draft and UML class diagram. Replace its screenshot placeholders with actual screenshots captured from the running app.
 
 ## Prototype limitations
 

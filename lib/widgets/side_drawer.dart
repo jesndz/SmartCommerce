@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../data/local_storage.dart';
 import '../pages/dashboard_screen.dart';
 import '../pages/cart_screen.dart';
+import '../pages/dynamic_catalog_screen.dart';
 import '../pages/about_app_screen.dart';
 import '../pages/about_developers_screen.dart';
 import '../pages/login_screen.dart';
@@ -72,6 +73,20 @@ class SideDrawer extends StatelessWidget {
                       context,
                       MaterialPageRoute(
                         builder: (context) => const DashboardScreen(),
+                      ),
+                    );
+                  },
+                ),
+                _buildDrawerItem(
+                  icon: Icons.view_list_rounded,
+                  title: 'Dynamic Catalog',
+                  subtitle: 'Browse products in a list',
+                  onTap: () {
+                    Navigator.pop(context);
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const DynamicCatalogScreen(),
                       ),
                     );
                   },

@@ -74,11 +74,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
   }
 
   void _addToCart(Product product) {
-    LocalData.addToCart(product);
+    final added = LocalData.addToCart(product);
     setState(() {});
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('${product.name} added to your cart'),
+        content: Text(added
+            ? '${product.name} added to your cart'
+            : 'No more stock available for ${product.name}'),
         behavior: SnackBarBehavior.floating,
         action: SnackBarAction(
           label: 'VIEW CART',

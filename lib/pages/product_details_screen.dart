@@ -32,27 +32,26 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
   }
 
   void _addToCart() {
-    // Add item multiple times based on quantity
-    for (int i = 0; i < _quantity; i++) {
-      LocalData.addToCart(widget.product);
-    }
-
+    final added = LocalData.addToCart(widget.product, quantity: _quantity);
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('Added $_quantity ${widget.product.name} to cart'),
+        content: Text(added
+            ? 'Added $_quantity ${widget.product.name} to cart'
+            : 'Not enough stock available for this quantity.'),
         duration: const Duration(seconds: 2),
-        action: SnackBarAction(
-          label: 'VIEW CART',
-          onPressed: () {
-            Navigator.push(
-              context,
-              MaterialPageRoute(builder: (context) => const CartScreen()),
-            );
-          },
-        ),
+        action: added
+            ? SnackBarAction(
+                label: 'VIEW CART',
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => const CartScreen()),
+                  );
+                },
+              )
+            : null,
       ),
     );
-
     setState(() {});
   }
 

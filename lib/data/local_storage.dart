@@ -259,23 +259,32 @@ class LocalData {
   static User? currentUser;
 
   // Cart CRUD Operations
-  static void addToCart(Product product) {
+  /// Adds [quantity] units only when the requested amount is within stock.
+  /// Returns false when the product is unavailable or stock would be exceeded.
+  static bool addToCart(Product product, {int quantity = 1}) {
+    if (quantity < 1 || product.stockQuantity < 1) return false;
+
+    final currentQuantity = cart[product.id]?.quantity ?? 0;
+    if (currentQuantity + quantity > product.stockQuantity) return false;
+
     if (cart.containsKey(product.id)) {
-      // Update: Increment quantity if item already exists
-      cart[product.id]!.quantity++;
+      cart[product.id]!.quantity += quantity;
     } else {
-      // Create: Add new item to cart
-      cart[product.id] = CartItem(product: product, quantity: 1);
+      cart[product.id] = CartItem(product: product, quantity: quantity);
     }
+    return true;
   }
 
+  /// Updates quantity, removes the item at zero, and caps it at available stock.
   static void updateQuantity(String productId, int quantity) {
-    if (cart.containsKey(productId)) {
-      if (quantity <= 0) {
-        cart.remove(productId);
-      } else {
-        cart[productId]!.quantity = quantity;
-      }
+    final item = cart[productId];
+    if (item == null) return;
+    if (quantity <= 0) {
+      cart.remove(productId);
+    } else {
+      item.quantity = quantity > item.product.stockQuantity
+          ? item.product.stockQuantity
+          : quantity;
     }
   }
 
